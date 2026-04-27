@@ -1,0 +1,2740 @@
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SociableKIT widget.">
+    <title>Google Reviews</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter" type="text/css" rel="stylesheet" media="screen,print">
+    <style>
+        body {
+            margin-right: 8px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        body::-webkit-scrollbar {
+            width: 8px;
+            border-radius: 4px;
+            background-color: #F5F5F5;
+        }
+        body::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+            background-color: #000000;
+            border-radius: 4px;
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: #888888;
+            border-radius: 4px;
+        }
+
+        .sk-ww-google-reviews {
+            display: none !important;
+            --font-family: "Inter", sans-serif;
+            --details-font-size: 16px;
+            --title-font-size: 24px;
+            --title-all-caps: none;
+            --details-all-caps: none;
+            --widget-bg-color: #fff;
+            --widget-font-color: #000;
+            --details-font-size: 16px;
+            --title-font-size: 24px;
+            --title-all-caps: none;
+            --details-all-caps: none;
+            --widget-bg-color: #fff;
+            --widget-font-color: #000;
+            --widget-link-color: #000;
+            --show-widget-border: "none";
+            --show-widget-border-radius: "none";
+
+            --item-content-padding: 32px;
+            --post-height: 450px;
+            --details-bg-color: #fff;
+            --details-font-color: #000;
+            --reviewer-name-color: #000;
+            --details-link-color: #000;
+            --details-link-hover-color: #000;
+            --details-secondary-font-color: #12141db3;
+            --title-background-color: #fff;
+            --show-circular-main-picture: 50%;
+            --show-box-shadow: 0px 4px 14px rgba(67, 89, 124, 0.20);
+            --item-border-radius: 1rem;
+
+            --pop-up-bg-color: #fff;
+            --pop-up-font-color: #12141d;
+            --pop-up-link-color: #374151;
+            --pop-up-button-bg-color: #025dfa;
+            --pop-up-button-bg-hover-color: #025dfa;
+            --pop-up-button-text-color: #fff;
+            --pop-up-button-text-hover-color: #fff;
+
+            --button-bg-color: #025dfa;
+            --button-text-color: #fff;
+            --button-hover-text-color: #fff;
+            --button-hover-bg-color: #3153c6;
+            --button-padding-top-bottom: 16px;
+            --button-padding-left-right: 24px;
+
+            --tab-bg-color: #fff;
+            --tab-text-color: #667085;
+            --tab-padding-top-bottom: 8px;
+            --tab-padding-left-right: 12px;
+
+            --arrow-color: #373a45;
+            --arrow-background-color: #fff;
+            --arrow-hover-color: #fff;
+            --arrow-opacity: 0.7;
+
+            --transition: all 0.2s ease-out;
+
+            --star-color: #fdd700;
+            --review-rating-star-color: #f7f200;
+            --badge-font-color: #fff;
+            --badge-bg-color: #5b93fc;
+            --write-a-review-button-text-color: #fff;
+            --write-a-review-button-text-color: #12141d;
+            --show-badge-logo: flex;
+
+    container-type: inline-size;
+    container-name: widget;
+}
+
+body .sk-ww-google-reviews {
+    display: none !important;
+}
+
+.sk-ww-google-reviews * {
+    margin: 0;
+    padding: 0;
+    box-sizing: inherit;
+}
+
+.sk-ww-google-reviews .sk-scrollbar-custom::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sk-ww-google-reviews .sk-scrollbar-custom::-webkit-scrollbar-thumb {
+    background-color: rgba(136, 136, 136, 0.6);
+}
+
+body .sk-ww-google-reviews .sk-scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(85, 85, 85, 0.6);
+}
+
+body .sk-ww-google-reviews .sk-scrollbar-custom::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+@supports (-moz-appearance: none) {
+    body .sk-ww-google-reviews .sk-scrollbar-custom {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(136, 136, 136, 0.6) transparent;
+    }
+}
+
+body .sk-ww-google-reviews {
+    background-color: var(--widget-bg-color);
+    color: var(--widget-font-color);
+    font-family: var(--font-family);
+    font-size: var(--details-font-size);
+    text-transform: var(--details-all-caps);
+    box-sizing: border-box;
+
+    padding: var(--widget-padding);
+    border: var(--show-widget-border);
+    border-radius: var(--show-widget-border-radius);
+}
+
+body .sk-ww-google-reviews:has(.sk-load-more-btn),
+body .sk-ww-google-reviews:has(.sk-wrapper.masonry) {
+    padding-bottom: 0px;
+}
+
+@supports (-webkit-hyphens: none) and (not (-ms-ime-align: auto)) {
+    /* Darken box shadow on Safari Devices */
+    body .sk-ww-google-reviews {
+        padding-bottom: 0;
+    }
+}
+
+body .sk-post-modal {
+    font-family: var(--font-family);
+}
+body .sk-post-modal button{
+    line-height: 12px !important;
+}
+body .sk-post-modal button,
+body .sk-ww-google-reviews button {
+    border: none;
+}
+
+body .sk-post-modal button:focus,
+body .sk-ww-google-reviews button:focus {
+    outline: none;
+}
+
+body .sk-post-modal h1,
+body .sk-ww-google-reviews h1 {
+    font-size: 48px;
+}
+
+body .sk-post-modal h2,
+body .sk-ww-google-reviews h2 {
+    font-size: 32px;
+}
+
+body .sk-post-modal h3,
+body .sk-ww-google-reviews .sk-posts-container h3 {
+    font-size: inherit;
+    font-family: inherit;
+    line-height: inherit;
+}
+
+body .sk-post-modal h4,
+body .sk-ww-google-reviews h4 {
+    font-size: 14px;
+}
+
+body .sk-post-modal h5,
+body .sk-ww-google-reviews h5 {
+    font-size: 12px;
+}
+
+body .sk-post-modal h6,
+body .sk-ww-google-reviews h6 {
+    font-size: 10px;
+}
+
+body .sk-post-modal a,
+body .sk-ww-google-reviews a {
+    color: var(--details-link-color) !important;
+}
+
+
+body .sk-ww-google-reviews button {
+    font: inherit;
+    background-color: var(--button-bg-color);
+    color: var(--button-text-color);
+    border: none;
+    cursor: pointer;
+    font-size: inherit !important;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+body .sk-post-modal button{
+    font: inherit;
+    background-color: var(--pop-up-button-bg-color);
+    color: var(--pop-up-button-text-color);
+    border: none;
+    cursor: pointer;
+    font-size: inherit !important;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+body .sk-ww-google-reviews button p {
+    font-size: inherit !important;
+}
+
+body .sk-post-modal button:hover,
+body .sk-ww-google-reviews button:hover,
+body .sk-ww-google-reviews button:focus {
+    outline: none;
+}
+
+body .sk-ww-google-reviews .sk-content-aggregator {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+body .sk-ww-google-reviews .sk-wrapper {
+    display: grid;
+    grid-template-columns: repeat(var(--column-count), 1fr);
+    gap: 1.875rem;
+    position: relative;
+}
+
+@media (max-width: 1023px) {
+    body .sk-ww-google-reviews .sk-wrapper {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    body .sk-ww-google-reviews .sk-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    body .sk-ww-google-reviews .sk-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+body .sk-ww-google-reviews .sk-posts-container {
+    visibility: hidden;
+}
+
+body .sk-ww-google-reviews .sk-posts-container .sk-carousel {
+    height: var(--post-height);
+}
+
+body .sk-ww-google-reviews .sk-post {
+    background-color: var(--details-bg-color);
+    color: var(--details-font-color);
+    -webkit-box-shadow: var(--show-box-shadow);
+    box-shadow: var(--show-box-shadow);
+    border-radius: var(--item-border-radius);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+@supports (-webkit-touch-callout: none) {
+    body .sk-ww-google-reviews .sk-post {
+        -webkit-box-shadow: 0px 4px 14px rgba(67, 89, 124, 0.45);;
+        box-shadow: 0px 4px 14px rgba(67, 89, 124, 0.45);;
+    }
+}
+
+body .sk-ww-google-reviews .sk-post.disabled-link a {
+    pointer-events: none;
+    text-decoration: none;
+}
+
+body .sk-ww-google-reviews .sk-post .sk-carousel {
+    height: calc(var(--post-height) + 15px);
+}
+
+body .sk-ww-google-reviews .sk-post .sk-carousel {
+    height: var(--post-height);
+}
+
+body .sk-ww-google-reviews .sk-post__header {
+    border-radius: 1rem 1rem 0 0;
+    display: flex;
+    align-items: center;
+    padding: var(--item-content-padding) var(--item-content-padding) 0px var(--item-content-padding);
+    gap: 1em;
+    flex-wrap: wrap;
+}
+
+body .sk-ww-google-reviews .sk-post__user-image-container {
+    max-width: 40px;
+    max-height: 40px;
+    height: 40px;
+    width: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: var(--show-circular-main-picture);
+    overflow: hidden;
+    flex: 1 1 40px;
+}
+
+body .sk-ww-google-reviews .sk-post__user-image {
+    height: 100%;
+    width: 100%;
+    max-width: initial;
+    object-fit: cover;
+}
+
+body .sk-ww-google-reviews .sk-post__head-details {
+    flex: 1 1 90px;
+    min-width: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+body .sk-ww-google-reviews .sk-post__user-name {
+    font-size: var(--details-font-size);
+    font-weight: 600;
+    margin: 0;
+    line-height: normal !important;
+}
+
+body .sk-ww-google-reviews .sk-post__user-name .sk-post__user-link {
+    text-decoration: none;
+    background: none !important;
+}
+
+body .sk-ww-google-reviews .sk-post__user-link {
+    text-decoration: none;
+    color: var(--reviewer-name-color) !important;
+    word-break: break-word;
+}
+
+body .sk-ww-google-reviews .sk-post__date {
+    font-size: 0.9em;
+}
+
+body .sk-ww-google-reviews .sk-post__rating-icon {
+    height: calc(var(--details-font-size) + 2px);
+    width: calc(var(--details-font-size) + 2px);
+    fill: var(--review-rating-star-color) !important;
+    margin-block-start: unset !important;
+}
+
+body .sk-ww-google-reviews .sk-post__rating-icon path {
+    fill: var(--review-rating-star-color) !important;
+}
+
+body .sk-ww-google-reviews .sk-post__rating,
+body .sk-ww-google-reviews .sk-badge__stars,
+.sk-post-modal__rating {
+    display: flex !important;
+}
+
+body .sk-ww-google-reviews .sk-post__rating {
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+body .sk-ww-google-reviews .sk-post__body {
+    flex: 1;
+    cursor: pointer;
+    margin: 0 var(--item-content-padding) 0 var(--item-content-padding);
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
+    transition: var(--transition);
+    line-height: 24px;
+    font-weight: 400;
+}
+
+body .sk-ww-google-reviews .sk-post__body:hover {
+    overflow-y: scroll;
+}
+
+@media (max-width: 767px) {
+    body .sk-ww-google-reviews .sk-post__body {
+        overflow: auto;
+    }
+}
+
+body .sk-ww-google-reviews .sk-post__body a {
+    color: var(--details-link-color);
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-post__body a:hover {
+    color: var(--details-link-hover-color);
+}
+
+body .sk-ww-google-reviews .sk-post__text-content {
+    display: inline;
+    max-width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+body .sk-ww-google-reviews .sk-post__text-content img {
+    width: 100%;
+    object-fit: cover;
+}
+
+body .sk-ww-google-reviews .sk-post__text-content img[width][height] {
+    width: auto;
+    height: auto;
+    object-fit: initial;
+}
+
+body .sk-ww-google-reviews .sk-post__inline-iframe {
+    margin: 10px 0;
+    max-height: min-content;
+    width: 100%;
+}
+
+body .sk-ww-google-reviews .sk-post__counts {
+    opacity: 0.85;
+    padding: 10px 0 5px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+body .sk-ww-google-reviews .sk-post__count-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+body .sk-ww-google-reviews .sk-post__count-icon {
+    height: 15px;
+    width: 15px;
+    fill: var(--details-font-color);
+}
+
+body .sk-ww-google-reviews .sk-post__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--item-content-padding) var(--item-content-padding) var(--item-content-padding);
+}
+
+body .sk-ww-google-reviews .sk-post__social-icon-container {
+    height: 30px;
+    width: 30px;
+}
+
+body .sk-ww-google-reviews .sk-post__social-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+body .sk-ww-google-reviews .sk-post__button {
+    box-sizing: border-box;
+    border-radius: 50rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    gap: 1em;
+}
+
+body .sk-ww-google-reviews .sk-post__button p {
+    color: var(--details-font-color);
+}
+
+body .sk-ww-google-reviews .sk-post__button:hover {
+    background-color: rgba(247, 248, 252, 0.6);
+}
+
+body .sk-ww-google-reviews .sk-post__button-icon {
+    height: 20px;
+    width: 20px;
+    fill: var(--details-link-color);
+}
+
+body .sk-ww-google-reviews .sk-post__button:hover .sk-post__button-icon {
+    fill: var(--details-link-hover-color);
+}
+
+body .sk-ww-google-reviews .sk-image-gallery {
+    margin: 5px 0;
+    margin-top: 1em;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-image-container {
+    height: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-image-gallery-single img {
+    height: unset;
+}
+
+body .sk-ww-google-reviews .sk-image-gallery-single {
+    height: auto !important;
+}
+
+body .sk-ww-google-reviews .sk-image-container img:hover {
+    transform: scale(1.01);
+    filter: brightness(1.1);
+}
+
+@media (max-width: 600px) {
+    body .sk-ww-google-reviews .sk-image-gallery {
+        grid-template-columns: 1fr 1fr;
+        height: 400px;
+    }
+    body .sk-ww-google-reviews .sk-image-gallery.--odd .sk-image-container:last-child {
+        grid-column: 1 / 3;
+        max-height: 200px;
+    }
+}
+
+body .sk-ww-google-reviews .sk-image-gallery .sk-image-container:nth-child(1):only-child,
+body .sk-ww-google-reviews .sk-image-gallery .sk-image-container:nth-child(2):only-child {
+    grid-column: span 2;
+}
+
+body .sk-ww-google-reviews .sk-more-images-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+body .sk-ww-google-reviews .sk-post__thumbnail-container {
+    margin: 10px 0 0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+body .sk-ww-google-reviews .sk-post__thumbnail-container:hover .sk-post__thumbnail-overlay {
+    opacity: 0;
+}
+
+body .sk-ww-google-reviews .sk-post__thumbnail-container:hover .sk-post__thumbnail {
+    transform: scale(1.01);
+}
+
+body .sk-ww-google-reviews .sk-post__thumbnail-overlay {
+    background-color: #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    opacity: 0.25;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-post__thumbnail-container--portrait-3-4 {
+    height: 0;
+    padding-bottom: 133.33%;
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-post__thumbnail-container--portrait-9-16 {
+    height: 0;
+    padding-bottom: 177.78%;
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-post__thumbnail-container--landscape-4-3 {
+    height: 0;
+    padding-bottom: 75%;
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-post__thumbnail-container--landscape-16-9 {
+    height: 0;
+    padding-bottom: 56.25%;
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-post__play-btn {
+    background-color: transparent;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+body .sk-ww-google-reviews .sk-post__play-btn-icon {
+    width: 50px;
+    height: 50px;
+    fill: #fff;
+}
+
+body .sk-ww-google-reviews .sk-post__thumbnail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-post__video-container {
+    background-color: #000;
+    margin: 10px 0 0;
+    position: relative;
+    padding-bottom: 56.25%;
+    /* 16:9 aspect ratio */
+    height: 0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+body .sk-ww-google-reviews .sk-post__video-container:hover .sk-post__video-overlay {
+    opacity: 0;
+}
+
+body .sk-ww-google-reviews .sk-post__video-container:hover .sk-post__video {
+    transform: scale(1.01);
+}
+
+body .sk-ww-google-reviews .sk-post__video-overlay {
+    background-color: #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    opacity: 0.25;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-post__video {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-post__video-play-btn {
+    background-color: transparent;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+body .sk-ww-google-reviews .sk-post__video-play-btn-icon {
+    width: 50px;
+    height: 50px;
+    fill: #fff;
+}
+
+body .sk-ww-google-reviews .sk-article {
+    display: inline-block;
+    width: 100%;
+    margin: 10px 0;
+}
+
+body .sk-ww-google-reviews .sk-article:hover img {
+    transform: scale(1.01);
+    filter: brightness(1.1);
+}
+
+body .sk-ww-google-reviews .sk-article__image-container {
+    height: 150px;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-article__image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-article__body {
+    background-color: #eee;
+    padding: 8px;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+body .sk-post-modal-overlay {
+    z-index: 999;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(24, 24, 27, 0.98);
+    visibility: hidden;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+body .sk-post-modal-overlay--active {
+    visibility: visible;
+    opacity: 1;
+    backdrop-filter: blur(2px);
+}
+
+body .sk-post-modal__btn-close {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    box-shadow: 0px 4px 26px 0px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 205, 205, 0.17);
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    z-index: 1050;
+    visibility: hidden;
+    opacity: 0;
+    transition: var(--transition);
+    border: none;
+}
+
+body .sk-post-modal__btn-close:hover {
+    opacity: 1;
+    background-color: rgba(255, 205, 205, 0.17);
+}
+
+body .sk-post-modal__btn-close--active {
+    visibility: visible;
+    opacity: 0.75;
+}
+
+body .sk-post-modal__btn-close-icon {
+    width: 35px;
+    height: 35px;
+    fill: #c0494b;
+}
+
+body .sk-post-modal {
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 900px;
+    z-index: 1000;
+    background-color: var(--pop-up-bg-color);
+    color: var(--pop-up-font-color);
+    border-radius: 23px;
+    padding: 35px;
+    position: fixed;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    box-shadow: 0px 0px 104.002px 0px rgba(28, 107, 244, 0.1);
+    visibility: hidden;
+    opacity: 0;
+    filter: brightness(0.5);
+    transition: var(--transition);
+    box-sizing: border-box;
+}
+
+@media (max-width: 1000px) {
+    body .sk-post-modal {
+        max-width: none;
+        width: 60vw;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 767px) {
+    body .sk-post-modal {
+        max-width: 600px;
+        padding: 15px;
+    }
+
+    body .sk-post-modal__header .sk-post-modal__head-details {
+        margin: 0 14px;
+    }
+
+    body .sk-post-modal__head-details .sk-post-modal__rating {
+        margin-top: 4px !important;
+    }
+
+}
+
+@media (max-width: 575px) {
+    body .sk-post-modal {
+        width: 90vw;
+        height: 60vh;
+    }
+}
+body .sk-post-modal.sk-disabled-link a {
+    pointer-events: none;
+    text-decoration: none;
+}
+
+body .sk-post-modal--active {
+    visibility: visible;
+    opacity: 1;
+    top: 50%;
+    filter: brightness(1);
+    transform: translate(-50%, -50%) scale(1);
+}
+
+body .sk-post-modal__header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 23px;
+    border-bottom: 1px solid rgb(189, 213, 255, 0.2);
+}
+
+body .sk-post-modal__header>*+* {
+    margin-left: 24px;
+}
+
+body .sk-post-modal__user-image-container {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    border-radius: var(--show-circular-main-picture);
+    overflow: hidden;
+}
+
+body .sk-post-modal__user-image {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+body .sk-post-modal__head-details>*+* {
+    margin-top: 8px;
+}
+
+body .sk-post-modal__header .sk-post-modal__user-name, 
+body .sk-post-modal__header .sk-post-modal__reviewer-name {
+    font-size: var(--details-font-size) !important;
+    margin: 0;
+    line-height: normal !important;
+}
+
+body .sk-post-modal__header .sk-post-modal__reviewer-name {
+    color: var(--reviewer-name-color) !important;
+    font-weight: bold;
+}
+
+@media (max-width: 1000px) {
+    body .sk-post-modal__header .sk-post-modal__user-name {
+        font-size: var(--details-font-size) !important;
+        line-height: normal !important;
+    }
+}
+
+body .sk-post-modal__user-name span {
+    font-weight: normal;
+}
+
+body .sk-post-modal__user-name a {
+    text-decoration: none;
+}
+
+@media (max-width: 1000px) {
+    body .sk-post-modal__user-name {
+        font-size: 18px;
+    }
+}
+
+body .sk-post-modal__rating>*+* {
+    margin-left: 4px;
+}
+
+body .sk-post-modal__rating-icon {
+    width: 15px;
+    height: 15px;
+    fill: var(--review-rating-star-color) !important;
+}
+
+body .sk-post-modal__rating-icon path {
+    fill: var(--review-rating-star-color) !important;
+}
+
+body .sk-post-modal__social-icon-container {
+    background-color: transparent;
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+body .sk-post-modal__social-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cotain;
+}
+
+body .sk-post-modal__body {
+    flex: 1;
+    display: flex;
+    gap: 24px;
+    scrollbar-gutter: stable;
+    max-height: 400px;
+    padding-top: 1em;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Desktop/laptop only */
+@media (hover: hover) and (pointer: fine) {
+    body .sk-post-modal__body {
+        scrollbar-width: thin;
+        scrollbar-color: transparent transparent;
+    }
+    body .sk-post-modal__body::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    body .sk-post-modal__body::-webkit-scrollbar-thumb {
+        background: transparent;
+        border-radius: 8px;
+    }
+    body .sk-post-modal:hover .sk-post-modal__body,
+    body .sk-post-modal__body:focus-visible {
+        scrollbar-color: rgba(136, 136, 136, 0.6) transparent;
+    }
+    body .sk-post-modal:hover .sk-post-modal__body::-webkit-scrollbar-thumb,
+    body .sk-post-modal__body:focus-visible::-webkit-scrollbar-thumb {
+        background-color: rgba(136, 136, 136, 0.6);
+        background: rgba(136, 136, 136, 0.6);
+    }
+}
+
+@media (max-width: 767px) {
+    body .sk-post-modal__body {
+        flex-direction: column;
+        overflow-y: scroll;
+    }
+
+    body .sk-post-modal__body:hover {
+        overflow-y: scroll;
+    }
+}
+
+body .sk-post-modal__text-container {
+    flex: 1;
+}
+
+body .sk-post-modal__text {
+    font-size: var(--details-font-size) !important;
+    overflow-y: hidden;
+    max-height: 480px;
+    scrollbar-gutter: stable;
+    transition: var(--transition);
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: initial;
+}
+
+@media (max-width: 1300px) {
+    body .sk-post-modal__text {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 1000px) {
+    body .sk-post-modal__text {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 767px) {
+    body .sk-post-modal__text {
+        font-size: 16px;
+        max-height: initial;
+        overflow-y: visible;
+        overflow-x: hidden;
+        scrollbar-gutter: initial;
+    }
+}
+
+body .sk-post-modal__response {
+    margin-top: 1em;
+    padding-left: 2em;
+    border-left: 4px solid rgba(0, 0, 0, 0.1);
+}
+
+body .sk-ww-google-reviews .sk-post__owners-title {
+    margin-bottom: 1.25em;
+}
+
+body .sk-ww-google-reviews .sk-post__owners-title {
+    margin-bottom: 1.25em;
+}
+
+body .sk-post-modal__response-title {
+    font-size: var(--details-font-size) !important;
+    font-weight: bold;
+    margin-top: 0;
+}
+
+body .sk-post-modal__response-text {
+    font-size: var(--details-font-size) !important;
+    margin-top: 1em;
+}
+
+@media (max-width: 1000px) {
+    body .sk-post-modal__response-text {
+        font-size: 18px;
+    }
+}
+
+/* WebKit Browsers (Chrome, Safari) */
+
+/* Track */
+body .sk-post-modal__text::-webkit-scrollbar {
+    width: 10px;
+}
+
+body .sk-post-modal__media {
+    height: 385px;
+    width: 40%;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+@media (max-width: 767px) {
+    body .sk-post-modal__media {
+        flex-shrink: 0;
+        width: 100%;
+        overflow-y: visible;
+    }
+}
+
+body .sk-post-modal__media .sk-dots {
+    bottom: 5%;
+}
+
+body .sk-post-modal__media .sk-slider {
+    height: 100% !important;
+}
+
+body .sk-post-modal__media .sk-slide {
+    height: 100% !important;
+}
+
+body .sk-post-modal__media .sk-dots__dot {
+    background-color: #fff;
+    box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.7);
+}
+
+body .sk-post-modal__media .sk-slide>img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
+body .sk-post-modal__media .sk-slide>video {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
+body .sk-post-modal__media .sk-slide {
+    background-color: #000;
+}
+
+body .sk-post-modal__iframe-container {
+    width: 40%;
+    height: 480px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    background-color: #f0f0f0;
+}
+
+@media (max-width: 767px) {
+    body .sk-post-modal__iframe-container {
+        width: 100%;
+        flex-shrink: 0;
+    }
+}
+
+body .sk-post-modal__iframe-loader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.8);
+    z-index: 1;
+}
+
+body .sk-post-modal__iframe-loader::before {
+    content: "";
+    width: 40px;
+    height: 40px;
+    border: 5px solid #ccc;
+    border-top-color: #333;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+body .sk-post-modal__iframe {
+    height: 100%;
+    max-height: min-content;
+    width: 100%;
+}
+
+body .sk-post-modal__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: 50px;
+    margin-top: 1em;
+}
+
+body .sk-post-modal__date {
+    font-size: var(--details-font-size) !important;
+}
+
+@media (max-width: 1000px) {
+    body .sk-post-modal__date {
+        font-size: 18px;
+    }
+}
+
+body .sk-post-modal__btn-share {
+    background-color: transparent !important;
+}
+
+body .sk-post-modal__btn-share:hover {
+    background: transparent !important;
+}
+
+body .sk-post-modal__btn-share-icon {
+    width: 33px;
+    height: 33px;
+    fill: var(--pop-up-link-color);
+}
+
+body .sk-post-modal__btn {
+    background-color: #fff;
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    box-shadow: 0px 4px 26px 0px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-out;
+}
+
+body .sk-post-modal__btn--close {
+    background-color: rgba(255, 205, 205, 0.17);
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    opacity: 0.75;
+}
+
+body .sk-post-modal__btn--close:hover {
+    opacity: 1;
+}
+
+body .sk-post-modal__btn--direction {
+    display: none;
+}
+
+@media (min-width: 575px) {
+    body .sk-post-modal__btn--direction {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        display: block;
+    }
+}
+
+body .sk-post-modal__btn--direction:hover {
+    background-color: var(--pop-up-button-bg-hover-color);
+    color: var(--pop-up-button-text-hover-color);
+}
+
+body .sk-post-modal__btn--direction:hover .sk-post-modal__btn-icon {
+    fill: var(--pop-up-button-text-hover-color);
+}
+
+/* .post-modal__btn--direction:focus {
+  background-color: var(--button-hover-bg-color);
+}
+
+.post-modal__btn--direction:focus {
+  background-color: var(--button-hover-bg-color);
+} */
+
+body .sk-post-modal__btn--left {
+    left: -90px;
+}
+
+body .sk-post-modal__btn--right {
+    right: -90px;
+}
+
+@media (max-width: 575px) {
+    body .sk-post-modal__btn--left {
+        left: -15px;
+        opacity: 0.8;
+    }
+
+    body .sk-post-modal__btn--right {
+        right: -15px;
+        opacity: 0.8;
+    }
+}
+
+body .sk-post-modal__btn-icon {
+    width: 35px;
+    height: 35px;
+    fill: #373a45;
+}
+
+body .sk-post-modal__btn-icon--close {
+    fill: #c0494b;
+}
+
+body .sk-tab {
+    background-color: var(--tab-bg-color);
+    color: var(--tab-text-color);
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(215, 216, 219, 0.7);
+}
+
+body .sk-tab__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+body .sk-tab__list>*+* {
+    margin-left: 8px;
+}
+
+body .sk-tab__item {
+    opacity: 0.9;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: var(--tab-padding-top-bottom) var(--tab-padding-left-right);
+}
+
+body .sk-tab__item p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+body .sk-tab__item>*+* {
+    margin-left: 10px;
+}
+
+body .sk-tab__item--active {
+    background-color: #e5efff;
+    border-bottom: 2px solid var(--button-bg-color);
+}
+
+body .sk-tab__item--active .sk-tab__name {
+    color: var(--button-bg-color);
+}
+
+body .sk-tab__item--active .sk-tab__count {
+    color: var(--button-bg-color);
+    background-color: #bfd7ff;
+}
+
+body .sk-tab__count {
+    font-size: 12px;
+    background-color: #f2f4f7;
+    border-radius: 16px;
+    padding: 6px 10px;
+}
+
+/* Grid */
+
+body .sk-ww-google-reviews .sk-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--column-count, auto), minmax(200px, 1fr));
+    grid-auto-rows: var(--post-height);
+    gap: 16px;
+    align-items: stretch;
+}
+
+@container widget (max-width: 767px) {
+    body .sk-ww-google-reviews .sk-grid {
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+    }
+}
+
+@container widget (max-width: 575px) {
+    body .sk-ww-google-reviews .sk-grid {
+        grid-template-columns: repeat(1, minmax(200px, 1fr));
+    }
+    body .sk-ww-google-reviews .sk-badge {
+        padding: var(--item-content-padding) 0 !important;
+        scrollbar-gutter: stable both-edges !important;
+    }
+    body .sk-ww-google-reviews .sk-badge__rating {
+        font-size: 14px !important;
+        gap: 0.5rem !important;
+    }
+}
+
+body .sk-ww-google-reviews .sk-grid-item {
+    animation: scaleIn 0.4s ease-in-out;
+}
+
+body .sk-ww-google-reviews .sk-grid-item>* {
+    flex: 1;
+    height: 100%;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Carousel */
+
+body .sk-ww-google-reviews .sk-carousel {
+    max-width: 100rem;
+    margin: 0 auto;
+    height: var(--post-height);
+    position: relative;
+    padding: 0 80px;
+}
+
+@media (max-width: 767px) {
+    body .sk-ww-google-reviews .sk-carousel {
+        padding: 0 24px;
+    }
+}
+
+@media (max-width: 575px) {
+    body .sk-ww-google-reviews .sk-carousel {
+        padding: 0 15px;
+    }
+}
+
+body .sk-ww-google-reviews .sk-carousel .sk-dots {
+    display: none;
+}
+
+body .sk-ww-google-reviews .sk-slider,
+body .sk-post-modal .sk-slider {
+    margin: 0 auto;
+    height: var(--post-height);
+    position: relative;
+    overflow: hidden;
+    padding: 10px 0;
+    box-sizing: border-box;
+}
+
+body .sk-ww-google-reviews .sk-slider *,
+body .sk-post-modal .sk-slider * {
+    box-sizing: border-box;
+}
+
+body .sk-ww-google-reviews .sk-slide,
+body .sk-post-modal .sk-slide {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: var(--post-height);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    transition: transform 1s ease-in-out;
+    flex: 0 0 100%;
+    width: 100%;
+}
+
+body .sk-ww-google-reviews .sk-slide {
+    padding-top: 1em;
+    padding-bottom: 1em;
+}
+
+body .sk-ww-google-reviews .sk-slide-item,
+body .sk-post-modal .sk-slide-item {
+    flex-grow: 1;
+    flex: 0 0 calc(100% / var(--column-count));
+    height: 100%;
+}
+
+body .sk-ww-google-reviews .sk-slide-item>*,
+body .sk-post-modal .sk-slide-item>* {
+    height: 100%;
+    margin: 0 15px;
+}
+
+body .sk-ww-google-reviews .sk-slide>img,
+body .sk-post-modal .sk-slide>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body .sk-ww-google-reviews .sk-slider__btn,
+body .sk-post-modal .sk-slider__btn {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    background-color: #fff;
+    color: #333;
+    border: none;
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    box-shadow: 0px 4px 26px 0px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-out;
+    opacity: var(--arrow-opacity);
+}
+
+@media screen and (max-width: 520px) {
+    body .sk-ww-google-reviews .sk-slider__btn,
+    body .sk-post-modal .sk-slider__btn {
+        height: 32px;
+        width: 32px;
+    }
+}
+
+body .sk-ww-google-reviews .sk-slider .popup-image-slider__btn,
+body .sk-post-modal .sk-slider .popup-image-slider__btn {
+    background-color: #ffffff;
+    height: 30px;
+    width: 30px;
+}
+
+body .sk-ww-google-reviews .sk-slider__btn,
+body .sk-post-modal .sk-slider__btn {
+    background-color: var(--arrow-background-color);
+}
+
+body .sk-ww-google-reviews .sk-slider__btn:hover .sk-slider__btn-icon,
+body .sk-post-modal .sk-slider__btn:hover .sk-slider__btn-icon {
+    fill: var(--arrow-hover-color);
+}
+
+body .sk-ww-google-reviews .sk-slider__btn-icon,
+body .sk-post-modal .sk-slider__btn-icon {
+    width: 35px;
+    height: 35px;
+    fill: var(--arrow-color);
+    display: block !important;
+}
+
+body .sk-ww-google-reviews .sk-slider__btn--left,
+body .sk-post-modal .sk-slider__btn--left {
+    left: 4%;
+    transform: translate(-50%, -50%);
+    padding: 0px !important;
+}
+
+body .sk-ww-google-reviews .sk-slider__btn--right,
+body .sk-post-modal .sk-slider__btn--right {
+    right: 4%;
+    transform: translate(50%, -50%);
+    padding: 0px !important;
+}
+
+body .sk-ww-google-reviews .sk-dots,
+body .sk-post-modal .sk-dots {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+}
+
+body .sk-ww-google-reviews .sk-dots__dot,
+body .sk-post-modal .sk-dots__dot {
+    border: none;
+    background-color: #b9b9b9;
+    opacity: 0.7;
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    margin-right: 16px;
+    cursor: pointer;
+    transition: all 0.5s;
+}
+
+body .sk-ww-google-reviews .sk-dots__dot:last-child,
+body .sk-post-modal .sk-dots__dot:last-child {
+    margin: 0;
+}
+
+body .sk-ww-google-reviews .sk-dots__dot--active,
+body .sk-post-modal .sk-dots__dot--active {
+    background-color: #888;
+    opacity: 1;
+}
+
+/* Masonry */
+
+body .sk-ww-google-reviews .sk-masonry {
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-masonry-item {
+    position: absolute;
+    width: calc(100% / var(--column-count) - 10px);
+    margin-bottom: 16px;
+    border-radius: 8px;
+    transition: all 0.5s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+@media screen and (max-width: 520px) {
+    body .sk-ww-google-reviews .sk-masonry-item {
+        width: calc(100% / var(--column-count));
+    }
+}
+
+
+body .sk-ww-google-reviews .sk-load-more-btn-container {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body .sk-ww-google-reviews .sk-button {
+    padding: var(--button-padding-top-bottom) var(--button-padding-left-right);
+    font-weight: 700;
+    border-radius: 16px;
+    background-color: var(--button-bg-color);
+    color: var(--button-text-color);
+    transition: all 0.2s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 1em;
+}
+
+@media (min-width: 575px) {
+    body .sk-ww-google-reviews .sk-button {
+        width: fit-content;
+        margin-top: 0;
+    }
+}
+
+body .sk-ww-google-reviews .sk-button>*+* {
+    margin-left: 10px;
+}
+
+body .sk-ww-google-reviews .sk-button:hover {
+    background-color: var(--button-hover-bg-color);
+    color: var(--button-hover-text-color);
+}
+
+body .sk-ww-google-reviews .sk-button__icon {
+    width: var(--details-font-size);
+    height: var(--details-font-size);
+    fill: var(--button-hover-text-color);
+}
+
+body .sk-ww-google-reviews .sk-load-more-btn {
+    padding: 16px 24px;
+}
+
+body .sk-ww-google-reviews .sk-load-more-btn{
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+/* Tooltip */
+
+body .sk-ww-google-reviews .sk-tooltip {
+    position: fixed;
+    background-color: var(--details-bg-color);
+    color: var(--details-font-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+    display: none;
+    z-index: 1100;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+}
+
+body .sk-ww-google-reviews .sk-tooltip--active {
+    display: block;
+    opacity: 1;
+}
+
+body .sk-ww-google-reviews .sk-search-container {
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-search-input {
+    width: 100%;
+    font: inherit;
+    font-weight: 600;
+    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+    border: 1px solid #d1d5db;
+    border-radius: 16px;
+    padding: var(--button-padding-top-bottom) var(--button-padding-left-right);
+}
+
+body .sk-ww-google-reviews .sk-search-input:focus {
+    outline: none;
+    border: 1px solid var(--button-bg-color);
+}
+
+body .sk-ww-google-reviews .sk-search-input__icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+}
+
+body .sk-ww-google-reviews .sk-search-input__icon--search {
+    right: 20px;
+    fill: #888;
+}
+
+body .sk-ww-google-reviews .sk-search-input__icon--clear {
+    right: 10px;
+    fill: #888;
+    display: none;
+    cursor: pointer;
+}
+
+body .sk-ww-google-reviews .sk-action-panel {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+body .sk-ww-google-reviews .sk-action-panel>* {
+    margin-bottom: 5px;
+}
+
+body .sk-ww-google-reviews .sk-action-panel>*+* {
+    margin-left: 10px;
+}
+
+@media (max-width: 575px) {
+    body .sk-ww-google-reviews .sk-action-panel>* {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+body .sk-ww-google-reviews .sk-read-more,
+body .sk-ww-google-reviews .sk-hide-text {
+    font-family: inherit;
+    font-weight: 500;
+    background-color: transparent;
+    color: var(--details-link-color);
+}
+
+body .sk-ww-google-reviews .sk-read-more:hover,
+body .sk-ww-google-reviews .sk-hide-text:hover {
+    color: var(--details-link-hover-color);
+}
+
+body .sk-ww-google-reviews .sk-popup {
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1200px;
+    z-index: 1000;
+    background-color: var(--pop-up-bg-color);
+    color: var(--pop-up-font-color);
+    border-radius: 23px;
+    padding: 35px;
+    position: fixed;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    box-shadow: 0px 0px 104.002px 0px rgba(28, 107, 244, 0.1);
+    visibility: hidden;
+    opacity: 0;
+    filter: brightness(0.5);
+    transition: var(--transition);
+}
+
+@media (max-width: 1300px) {
+    body .sk-ww-google-reviews .sk-popup {
+        max-width: 95vw;
+    }
+}
+
+@media (max-width: 767px) {
+    body .sk-ww-google-reviews .sk-popup {
+        max-width: 90vw;
+        padding: 30px;
+    }
+}
+
+body .sk-ww-google-reviews .sk-popup.show {
+    visibility: visible;
+    opacity: 1;
+    top: 50%;
+    filter: brightness(1);
+    transform: translate(-50%, -50%) scale(1);
+}
+
+body .sk-ww-google-reviews .sk-popup__header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 23px;
+    border-bottom: 1px solid rgb(189, 213, 255, 0.2);
+}
+
+body .sk-ww-google-reviews .sk-popup__title {
+    font-size: 23px;
+}
+
+body .sk-ww-google-reviews .sk-popup__body {
+    padding: 23px 0 23px;
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
+    transition: var(--transition);
+}
+
+@media (max-width: 767px) {
+    body .sk-ww-google-reviews .sk-popup__body {
+        overflow-y: scroll;
+    }
+}
+
+body .sk-ww-google-reviews .sk-popup__body:hover {
+    overflow-y: scroll;
+}
+
+body .sk-ww-google-reviews .sk-popup__body::-webkit-scrollbar {
+    width: 10px;
+}
+
+body .sk-ww-google-reviews .sk-popup__content>*+* {
+    margin-top: 20px;
+}
+
+body .sk-ww-google-reviews .sk-popup-overlay {
+    z-index: 999;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(24, 24, 27, 0.98);
+    visibility: hidden;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-popup-overlay.show {
+    visibility: visible;
+    opacity: 1;
+    backdrop-filter: blur(2px);
+}
+
+body .sk-ww-google-reviews .sk-popup-close {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    box-shadow: 0px 4px 26px 0px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 205, 205, 0.17);
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    visibility: hidden;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-popup-close__icon {
+    width: 35px;
+    height: 35px;
+    fill: #c0494b;
+}
+
+body .sk-ww-google-reviews .sk-popup-close:hover {
+    opacity: 1;
+}
+
+body .sk-ww-google-reviews .sk-popup-close.show {
+    visibility: visible;
+    opacity: 0.75;
+}
+
+body .sk-ww-google-reviews .sk-popup-actions {
+    display: flex;
+}
+
+body .sk-ww-google-reviews .sk-popup-actions>*+* {
+    margin-left: 5px;
+}
+
+body .sk-ww-google-reviews .sk-popup-question {
+    font-size: 29px;
+}
+
+body .sk-ww-google-reviews .sk-form-group {
+    margin-bottom: 15px;
+}
+
+body .sk-ww-google-reviews .sk-form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+body .sk-ww-google-reviews .sk-form-group .sk-form-control {
+    font: inherit;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 16px;
+    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+    padding: var(--button-padding-top-bottom) var(--button-padding-left-right);
+}
+
+body .sk-ww-google-reviews .sk-form-group textarea.sk-form-control {
+    resize: vertical;
+}
+
+body .sk-ww-google-reviews .sk-form-video {
+    border-radius: 16px;
+    background-color: #000;
+}
+
+body .sk-ww-google-reviews .sk-rating {
+    display: flex;
+    gap: 5px;
+}
+
+body .sk-ww-google-reviews .sk-star {
+    font-size: 30px;
+    color: #ddd;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-star.active {
+    color: #f39c12;
+}
+
+body .sk-ww-google-reviews .sk-submit-content-video__recording-container {
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-submit-content-video__duration {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    padding: 2.5px 5px;
+    border-radius: 2px;
+}
+
+body .sk-ww-google-reviews .sk-submit-content-video__preview,
+body .sk-ww-google-reviews .sk-submit-content-video__recording {
+    width: 100%;
+    height: 500px;
+    background-color: #000;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    body .sk-ww-google-reviews .sk-submit-content-video__preview,
+    body .sk-ww-google-reviews .sk-submit-content-video__recording {
+        height: 400px;
+    }
+}
+
+body .sk-ww-google-reviews button.sk-submit-content-video__start-btn {
+    border: 3px solid #fff;
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 50px;
+    width: 50px;
+    background-color: transparent;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-submit-content-video__hint {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    width: 250px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 2px;
+    padding: 10px 15px;
+    visibility: hidden;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-submit-content-video__hint--active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+body .sk-ww-google-reviews .sk-submit-content-video__start-btn-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #fd736b;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-submit-content-video__start-btn--active .sk-submit-content-video__start-btn-icon {
+    border-radius: 10px;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+body .sk-ww-google-reviews .sk-submit-content-video__proceed-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    animation: pumping 1.5s infinite;
+}
+
+@keyframes pumping {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.025);
+    }
+}
+
+body .sk-ww-google-reviews .sk-share-popup {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+    position: fixed;
+    visibility: hidden;
+    opacity: 0;
+    background-color: var(--details-bg-color);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    z-index: 1150;
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-share-popup:hover {
+    transform: scale(1.025);
+}
+
+body .sk-ww-google-reviews .sk-share-popup::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid var(--details-bg-color);
+    display: none;
+}
+
+body .sk-ww-google-reviews .sk-share-popup::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--details-bg-color);
+}
+
+body .sk-ww-google-reviews .sk-share-popup--bottom::before {
+    top: 100%;
+    bottom: auto;
+    border-bottom: none;
+    border-top: 10px solid var(--details-bg-color);
+}
+
+body .sk-ww-google-reviews .sk-share-popup--bottom::after {
+    top: auto;
+    bottom: 100%;
+    border-top: none;
+    border-bottom: 10px solid var(--details-bg-color);
+}
+
+body .sk-ww-google-reviews .sk-share-popup--active {
+    visibility: visible;
+    opacity: 1;
+}
+
+body .sk-ww-google-reviews .sk-share-popup__content {
+    display: flex;
+}
+
+body .sk-ww-google-reviews .sk-share-popup__content>*+* {
+    margin-left: 8px;
+}
+
+body .sk-ww-google-reviews .sk-share-popup__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body .sk-ww-google-reviews .sk-share-popup__icon {
+    width: 30px;
+    height: 30px;
+    fill: var(--details-link-color);
+    transition: var(--transition);
+}
+
+body .sk-ww-google-reviews .sk-share-popup__icon:hover {
+    color: var(--details-link-hover-color);
+    transform: scale(1.025) translateY(-1px) rotate(-2.5deg);
+}
+
+body .sk-ww-google-reviews .sk-image-error {
+    background-color: rgba(249, 249, 249, 0.7);
+    text-align: center;
+    color: #666;
+    line-height: 1.4;
+    position: relative;
+}
+
+body .sk-ww-google-reviews .sk-image-error>img {
+    display: none;
+}
+
+body .sk-ww-google-reviews .sk-image-error>.post__play-btn {
+    display: none;
+}
+
+body .sk-ww-google-reviews .sk-image-error::before {
+    content: "Content not available";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    word-break: break-all;
+    hyphens: auto;
+}
+
+/* fix for removing unnecessary encoded data */
+
+.speechify-ignore.ab {
+    display: none;
+}
+
+body .sk-post-modal-xsarrows {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 2em;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 10px;
+}
+
+@media (min-width: 575px) {
+    body .sk-post-modal-xsarrows {
+        display: none;
+    }
+}
+
+body .sk-post-modal-xsarrows button {
+    all: unset;
+    filter: opacity(0.7);
+    width: 42px;
+    height: 42px;
+}
+
+body .sk-post-modal-xsarrows button svg {
+    width: 100%;
+    height: 100%;
+}
+
+body .sk-post-modal-xsarrows button path {
+    fill: white;
+}
+
+body .sk-post-modal-xsarrows button:hover {
+    filter: opacity(1);
+    cursor: pointer;
+}
+
+body .sk-ww-google-reviews .sk-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 525px) {
+    body .sk-ww-google-reviews .sk-form-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5em;
+    }
+}
+
+body .sk-ww-google-reviews .sk-form-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+body .sk-ww-google-reviews .sk-posts-container__loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body .sk-ww-google-reviews .sk-post__owners {
+    margin-top: 1.5em;
+    padding-left: 1em;
+    border-left: 2px solid rgba(0, 0, 0, 0.1);
+    font-size: var(--details-font-size) !important;
+}
+
+body .sk-ww-google-reviews .sk-post__owners .post__owners-title {
+    margin-bottom: 0.4em;
+}
+
+body .sk-ww-google-reviews .sk-post__owners-title {
+    margin-bottom: 1em;
+    font-weight: normal !important;
+}
+
+body .sk-ww-google-reviews .sk-badge {
+    box-shadow: var(--show-box-shadow);
+    background-color: var(--badge-bg-color);
+    color: var(--details-font-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: var(--item-content-padding);
+    border-radius: var(--item-border-radius);
+    gap: 12px;
+    color: var(--badge-font-color);
+    text-align: center;
+    cursor: pointer;
+    transition: 0.5s ease-out;
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+body .sk-ww-google-reviews .sk-badge:hover {
+    filter: brightness(0.97);
+    transition: 0.5s ease-in;
+    overflow: auto;
+}
+
+@supports (-webkit-touch-callout: none) {
+    body .sk-ww-google-reviews .sk-badge {
+        -webkit-box-shadow: 0px 4px 14px rgba(67, 89, 124, 0.45);
+        box-shadow: 0px 4px 14px rgba(67, 89, 124, 0.45);
+    }
+}
+
+body .sk-ww-google-reviews .sk-badge__value {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 16px;
+    vertical-align: bottom;
+}
+
+body .sk-ww-google-reviews .sk-badge__stars {
+    gap:5px;
+    margin-block-start: unset !important;
+}
+
+body .sk-ww-google-reviews .sk-badge__stars svg {
+    width: 20px;
+    height: 20px;
+    margin-block-start: unset !important;
+}
+
+body .sk-ww-google-reviews .sk-badge__stars path {
+    fill: var(--star-color) !important;
+}
+
+body .sk-ww-google-reviews.sk-d-block {
+    display: block !important;
+}
+
+
+
+body .sk-ww-google-reviews .sk-badge__title,
+body .sk-ww-google-reviews .sk-badge__name {
+    font-size: var(--title-font-size);
+    font-weight: bold;
+}
+
+body .sk-ww-google-reviews .sk-badge__name,
+body .sk-ww-google-reviews .sk-badge__value {
+    color: var(--badge-font-color) !important;
+}
+body .sk-ww-google-reviews .sk-badge__name {
+    line-height: 22px;
+    text-align: center;
+    font-weight: 600;
+}
+body .sk-ww-google-reviews .sk-badge__count {
+    cursor: pointer !important;
+    text-decoration: none !important;
+    color: var(--badge-font-color) !important;
+    font-weight: 400;
+    font-size: 14px !important;
+    line-height: 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+body .sk-ww-google-reviews .sk-badge__write {
+    background: none !important;
+    background-color: var(--write-a-review-button-background-color) !important;
+    color: var(--write-a-review-button-text-color) !important;
+    width: 80%;
+    height: 42px;
+    border-radius: 12px;
+    margin-top: 1em;
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    line-height: 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+body .sk-ww-google-reviews .sk-badge__rating {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 16px;
+}
+
+body .sk-ww-google-reviews .sk-badge__overall {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+body .sk-ww-google-reviews .sk-badge__logo {
+    display: var(--show-badge-logo);
+    align-items: center;
+    height: 30px;
+}
+
+body .sk-ww-google-reviews .sk-badge__logo img {
+    width: auto;
+    max-width: initial;
+    height: 100%;
+    border-radius: 0;
+}
+
+body .sk-ww-google-reviews .sk-badge__stars .sk-star-empty path {
+    fill: rgba(0, 0, 0, 0.1) !important;
+}
+  </style><link href="https://fonts.googleapis.com/css?family=Inter" type="text/css" rel="stylesheet" media="screen,print"><link href="https://fonts.googleapis.com/css?family=Inter" type="text/css" rel="stylesheet" media="screen,print"></head>
+
+<body>
+
+    <div class="sk-ww-google-reviews sk-view-sample sk-d-block" data-embed-id="25675891" data-sk-initialized="1" data-ui="new" style="--font-family: Inter; --details-font-size: 16px; --title-font-size: 24px; --title-all-caps: none; --details-all-caps: none; --widget-bg-color: #ffffff; --details-bg-color: #ffffff; --details-font-color: #455368; --details-link-color: #2577f4; --reviewer-name-color: #2f3846; --details-link-hover-color: #0b5eda; --show-widget-border-radius: 0; --widget-padding: 0px; --item-content-padding: 30px; --item-border-radius: 12px; --post-height: 300px; --pop-up-bg-color: #ffffff; --pop-up-font-color: #1d293d; --pop-up-link-color: #2b7fff; --pop-up-button-bg-color: #fcfcfc; --pop-up-button-bg-hover-color: #373a41; --pop-up-button-text-color: #404040; --pop-up-button-text-hover-color: #3d3d3d; --button-bg-color: #000000; --button-text-color: #ffffff; --button-hover-text-color: #ffffff; --button-hover-bg-color: #373a41; --button-padding-top-bottom: undefinedpx; --button-padding-left-right: undefinedpx; --tab-padding-top-bottom: undefinedpx; --tab-padding-left-right: undefinedpx; --arrow-color: #ffffff; --arrow-background-color: #000000; --arrow-hover-color: #ffffff; --column-count: 3; --star-color: #fbbf2a; --review-rating-star-color: #fbbf2a; --badge-font-color: #1d293d; --badge-bg-color: #ffffff; --write-a-review-button-text-color: #ffffff; --write-a-review-button-background-color: #000000; --show-badge-logo: none;">
+        <div class="sk-google-reviews js-sk-google-reviews" style="visibility: hidden;"><div id="sk-tooltip" class="sk-tooltip" style="top: -100%;"><div class="sk-tooltip-content"></div></div><div id="sk-tooltip" class="sk-tooltip" style="top: -100%;"><div class="sk-tooltip-content"></div></div>
+            <div class="sk-posts-container js-posts-container" style="visibility: visible;"><div class="sk-wrapper masonry js-masonry" style="height: 363px;"><div class="sk-masonry-item js-masonry-item" style="position: absolute; top: 0px; left: 0%; opacity: 1;">
+        <div class="sk-badge">
+            <div class="sk-badge__logo">
+                <img src="https://widgets.sociablekit.com/google-reviews/new/assets/google.webp" alt="SK Badge Google Logo">
+            </div>
+            <p class="sk-badge__name">SAHAJ TATHYA MITRA KENDRA</p>
+            <div class="sk-badge__rating">
+                <p class="sk-badge__value">4.8</p>
+                <div class="sk-badge__stars"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"></path></svg><svg width="323" height="314" viewBox="0 0 323 314" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M160.22 1C160.63 1 161.038 1.01468 161.444 1.04004V268.766L160.281 268.145L82.4036 309.753C75.8481 313.215 67.8962 312.668 61.887 308.355C55.8778 304.043 52.8429 296.632 54.0569 289.343L68.9886 200.842L5.74052 138.217C0.520387 133.054 -1.30125 125.339 0.944621 118.354C3.19053 111.368 9.26136 106.266 16.5452 105.173L103.709 92.2959L142.739 11.9336C146.016 5.25195 152.754 1 160.22 1Z" fill="black"></path>
+        <path class="sk-star-empty" d="M162.666 1C162.256 1.00001 161.849 1.01472 161.444 1.04004V268.765L162.606 268.145L240.483 309.753C247.038 313.215 254.99 312.668 260.999 308.355C267.008 304.043 270.043 296.632 268.829 289.343L253.898 200.842L317.146 138.217C322.366 133.054 324.187 125.339 321.942 118.354C319.696 111.368 313.626 106.266 306.342 105.173L219.178 92.2959L180.148 11.9336C176.87 5.25202 170.132 1 162.666 1Z" fill="#C2C2C2"></path>
+        </svg></div>
+            </div>
+            <a class="sk-badge__count" href="https://search.google.com/local/reviews?placeid=ChIJmdD1folyAjoRwK-0VFfOqSY" target="_blank">Read our 4 Reviews</a>
+            <a target="_blank" href="https://search.google.com/local/writereview?placeid=ChIJmdD1folyAjoRwK-0VFfOqSY" class="sk-badge__write">Write a review</a>
+        </div>
+    </div><div class="sk-masonry-item js-masonry-item" style="position: absolute; top: 0px; left: 33.3333%; opacity: 1;">
+        <div class="sk-post " data-id="105130952969797912837">
+            <div class="sk-post__header">
+            <div class="sk-post__user-image-container"><img src="https://lh3.googleusercontent.com/a-/ALV-UjVdQot-7xx_0x2631HM8pOq61AAdnXhw2Ik4MFrHIJ12iQxvO_u=w100-h100-p-rp-mo-br40" alt="Imanul Hoque" class="sk-post__user-image" width="60" height="60"></div>
+            
+
+            <div class="sk-post__head-details">
+                <div class="sk-post__user-name">
+                    <a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUMycnV5QUh3EAE!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIC2ruyAHw%7C%7C?hl=en" class="sk-post__user-link" target="_blank" data-sk-tooltip="Visit Imanul Hoque's profile" data-position="bottom">Imanul Hoque</a>
+                </div>
+            <span class="sk-post__date">4 years ago</span>
+            </div>
+            </div>
+
+            <div class="sk-post__body js-post-body sk-scrollbar-custom" data-id="105130952969797912837" data-link="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUMycnV5QUh3EAE!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIC2ruyAHw%7C%7C?hl=en" data-char-limit="300" data-original-text="Small shop but gets the work done.">
+
+            <div class="sk-post__rating">
+                <svg class="sk-post__rating-icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.87406 1.0162C9.30404 -0.338737 7.36262 -0.338728 6.79261 1.0162L5.33114 4.49014L1.53769 4.79081C0.0581456 4.90808 -0.541781 6.73355 0.585471 7.68821L3.47567 10.1359L2.59267 13.7957C2.24827 15.2231 3.81893 16.3513 5.08562 15.5864L8.33333 13.6252L11.581 15.5864C12.8477 16.3513 14.4184 15.2231 14.074 13.7957L13.191 10.1359L16.0812 7.68821C17.2085 6.73354 16.6085 4.90808 15.129 4.79081L11.3355 4.49014L9.87406 1.0162Z" fill="#FAC905"></path></svg><svg class="sk-post__rating-icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.87406 1.0162C9.30404 -0.338737 7.36262 -0.338728 6.79261 1.0162L5.33114 4.49014L1.53769 4.79081C0.0581456 4.90808 -0.541781 6.73355 0.585471 7.68821L3.47567 10.1359L2.59267 13.7957C2.24827 15.2231 3.81893 16.3513 5.08562 15.5864L8.33333 13.6252L11.581 15.5864C12.8477 16.3513 14.4184 15.2231 14.074 13.7957L13.191 10.1359L16.0812 7.68821C17.2085 6.73354 16.6085 4.90808 15.129 4.79081L11.3355 4.49014L9.87406 1.0162Z" fill="#FAC905"></path></svg><svg class="sk-post__rating-icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.87406 1.0162C9.30404 -0.338737 7.36262 -0.338728 6.79261 1.0162L5.33114 4.49014L1.53769 4.79081C0.0581456 4.90808 -0.541781 6.73355 0.585471 7.68821L3.47567 10.1359L2.59267 13.7957C2.24827 15.2231 3.81893 16.3513 5.08562 15.5864L8.33333 13.6252L11.581 15.5864C12.8477 16.3513 14.4184 15.2231 14.074 13.7957L13.191 10.1359L16.0812 7.68821C17.2085 6.73354 16.6085 4.90808 15.129 4.79081L11.3355 4.49014L9.87406 1.0162Z" fill="#FAC905"></path></svg><svg class="sk-post__rating-icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.87406 1.0162C9.30404 -0.338737 7.36262 -0.338728 6.79261 1.0162L5.33114 4.49014L1.53769 4.79081C0.0581456 4.90808 -0.541781 6.73355 0.585471 7.68821L3.47567 10.1359L2.59267 13.7957C2.24827 15.2231 3.81893 16.3513 5.08562 15.5864L8.33333 13.6252L11.581 15.5864C12.8477 16.3513 14.4184 15.2231 14.074 13.7957L13.191 10.1359L16.0812 7.68821C17.2085 6.73354 16.6085 4.90808 15.129 4.79081L11.3355 4.49014L9.87406 1.0162Z" fill="#FAC905"></path></svg><svg class="sk-post__rating-icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.87406 1.0162C9.30404 -0.338737 7.36262 -0.338728 6.79261 1.0162L5.33114 4.49014L1.53769 4.79081C0.0581456 4.90808 -0.541781 6.73355 0.585471 7.68821L3.47567 10.1359L2.59267 13.7957C2.24827 15.2231 3.81893 16.3513 5.08562 15.5864L8.33333 13.6252L11.581 15.5864C12.8477 16.3513 14.4184 15.2231 14.074 13.7957L13.191 10.1359L16.0812 7.68821C17.2085 6.73354 16.6085 4.90808 15.129 4.79081L11.3355 4.49014L9.87406 1.0162Z" fill="#FAC905"></path></svg>
+            </div>
+
+            <div class="sk-post__text js-post-text">
+                <div class="sk-post__text-content"><div>Small shop but gets the work done.</div></div>
+            
+                
+                
+            </div>
+
+            
+
+            
+
+            
+
+            <div class="sk-post__owners js-post-text"><h3 class="sk-post__owners-title">Response from the owner</h3><p class="sk-post__owners-text">THANK YOU</p></div>
+
+            </div>
+
+
+            <div class="sk-post__footer">
+                            <button class="sk-post__button js-post-button-view" aria-label="View original review on Google" data-sk-tooltip="View original review on Google" onclick="window.open('https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUMycnV5QUh3EAE!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIC2ruyAHw%7C%7C?hl=en')">
+                                <img style="width: 20px; height: 20px;" src="https://widgets.sociablekit.com/images/google_icon.png" alt="post-footer-google-icon">
+                                <p>View on Google</p>
+                            </button>
+                       
+                            
+
+                            <button class="sk-post__button js-post-button-share" aria-label="Share button" data-position="top" data-facebook-link="https://www.facebook.com/sharer.php?u=https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUMycnV5QUh3EAE!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIC2ruyAHw%7C%7C?hl=en" data-linkedin-link="https://www.linkedin.com/sharing/share-offsite/?url=https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUMycnV5QUh3EAE!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIC2ruyAHw%7C%7C?hl=en" data-twitter-link="https://twitter.com/intent/tweet?url=https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUMycnV5QUh3EAE!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIC2ruyAHw%7C%7C?hl=en">
+                                <svg class="sk-post__button-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                    <path d="M16.214 18.098c0.025-0.033 0.048-0.067 0.070-0.104 0.020-0.035 0.038-0.071 0.054-0.107 0.073-0.108 0.156-0.209 0.248-0.301 0.363-0.363 0.861-0.586 1.414-0.586s1.051 0.223 1.414 0.586 0.586 0.861 0.586 1.414-0.223 1.051-0.586 1.414-0.861 0.586-1.414 0.586-1.051-0.223-1.414-0.586-0.586-0.861-0.586-1.414c0-0.325 0.077-0.631 0.214-0.902zM16.301 6.056c-0.009-0.017-0.018-0.034-0.028-0.051s-0.020-0.034-0.031-0.050c-0.154-0.283-0.242-0.608-0.242-0.955 0-0.553 0.223-1.051 0.586-1.414s0.861-0.586 1.414-0.586 1.051 0.223 1.414 0.586 0.586 0.861 0.586 1.414-0.223 1.051-0.586 1.414-0.861 0.586-1.414 0.586-1.051-0.223-1.414-0.586c-0.108-0.108-0.204-0.228-0.285-0.358zM7.699 10.944c0.009 0.017 0.018 0.034 0.028 0.051s0.020 0.034 0.031 0.050c0.154 0.283 0.242 0.608 0.242 0.955s-0.088 0.672-0.243 0.956c-0.011 0.016-0.021 0.033-0.031 0.050s-0.019 0.033-0.027 0.050c-0.081 0.13-0.177 0.25-0.285 0.358-0.363 0.363-0.861 0.586-1.414 0.586s-1.051-0.223-1.414-0.586-0.586-0.861-0.586-1.414 0.223-1.051 0.586-1.414 0.861-0.586 1.414-0.586 1.051 0.223 1.414 0.586c0.108 0.108 0.204 0.228 0.285 0.358zM14.15 6.088l-5.308 3.097c-0.004-0.005-0.009-0.009-0.014-0.014-0.722-0.722-1.724-1.171-2.828-1.171s-2.106 0.449-2.828 1.172-1.172 1.724-1.172 2.828 0.449 2.106 1.172 2.828 1.724 1.172 2.828 1.172 2.106-0.449 2.828-1.172c0.005-0.005 0.009-0.009 0.014-0.014l5.309 3.094c-0.098 0.347-0.151 0.714-0.151 1.092 0 1.104 0.449 2.106 1.172 2.828s1.724 1.172 2.828 1.172 2.106-0.449 2.828-1.172 1.172-1.724 1.172-2.828-0.449-2.106-1.172-2.828-1.724-1.172-2.828-1.172-2.106 0.449-2.828 1.172c-0.003 0.003-0.007 0.007-0.010 0.010l-5.312-3.095c0.098-0.346 0.15-0.71 0.15-1.087s-0.052-0.742-0.15-1.088l5.308-3.098c0.004 0.005 0.009 0.009 0.014 0.014 0.722 0.723 1.724 1.172 2.828 1.172s2.106-0.449 2.828-1.172 1.172-1.724 1.172-2.828-0.449-2.106-1.172-2.828-1.724-1.172-2.828-1.172-2.106 0.449-2.828 1.172-1.172 1.724-1.172 2.828c0 0.377 0.052 0.742 0.15 1.088z"></path>
+                                </svg>
+                            </button>
+                            </div>
+            
+        </div>
+    </div><div class="sk-masonry-item js-masonry-item" style="position: absolute; top: 0px; left: 66.6667%; opacity: 1;">
+        <div class="sk-post " data-id="114493029467339603283">
+            <div class="sk-post__header">
+            <div class="sk-post__user-image-container"><img src="https://lh3.googleusercontent.com/a-/ALV-UjXh2mksWvtFB45sBKCgpnRsjOtINmYPJtYq2KZ1-KzR4z7Gc5K1rA=w100-h100-p-rp-mo-br40" alt="রাজেশ" class="sk-post__user-image" width="60" height="60"></div>
+            
+
+            <div class="sk-post__head-details">
+                <div class="sk-post__user-name">
+                    <a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSURReDdpTHdBRRAB!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIDQx7iLwAE%7C%7C?hl=en" class="sk-post__user-link" target="_blank" data-sk-tooltip="Visit রাজেশ's profile" data-position="bottom">রাজেশ </a>
+                </div>
+            <span class="sk-post__date">7 years ago</span>
+            </div>
+            </div>
+
+            <div class="sk-post__body js-post-body sk-scrollbar-custom" data-id="114493029467339603283" data-link="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSURReDdpTHdBRRAB!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIDQx7iLwAE%7C%7C?hl=en" data-char-limit="300" data-original-text="All tor of online from and bill payment here">
+
+            <div class="sk-post__rating">
+                <svg class="sk-post__rating-icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.87406 1.0162C9.30404 -0.338737 7.36262 -0.338728 6.79261 1.0162L5.33114 4.49014L1.53769 4.79081C0.0581456 4.90808 -0.541781 6.73355 0.585471 7.68821L3.47567 10.1359L2.59267 13.7957C2.24827 15.2231 3.81893 16.3513 5.08562 15.5864L8.33333 13.6252L11.581 15.5864C12.8477 16.3513 14.4184 15.2231 14.074 13.7957L13.191 10.1359L16.0812 7.68821C17.2085 6.73354 16.6085 4.90808 15.129 4.79081L11.3355 4.49014L9.87406 1.0162Z" fill="#FAC905"></path></svg><svg class="sk-post__rating-icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.87406 1.0162C9.30404 -0.338737 7.36262 -0.338728 6.79261 1.0162L5.33114 4.49014L1.53769 4.79081C0.0581456 4.90808 -0.541781 6.73355 0.585471 7.68821L3.47567 10.1359L2.59267 13.7957C2.24827 15.2231 3.81893 16.3513 5.08562 15.5864L8.33333 13.6252L11.581 15.5864C12.8477 16.3513 14.4184 15.2231 14.074 13.7957L13.191 10.1359L16.0812 7.68821C17.2085 6.73354 16.6085 4.90808 15.129 4.79081L11.3355 4.49014L9.87406 1.0162Z" fill="#FAC905"></path></svg><svg class="sk-post__rating-icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.87406 1.0162C9.30404 -0.338737 7.36262 -0.338728 6.79261 1.0162L5.33114 4.49014L1.53769 4.79081C0.0581456 4.90808 -0.541781 6.73355 0.585471 7.68821L3.47567 10.1359L2.59267 13.7957C2.24827 15.2231 3.81893 16.3513 5.08562 15.5864L8.33333 13.6252L11.581 15.5864C12.8477 16.3513 14.4184 15.2231 14.074 13.7957L13.191 10.1359L16.0812 7.68821C17.2085 6.73354 16.6085 4.90808 15.129 4.79081L11.3355 4.49014L9.87406 1.0162Z" fill="#FAC905"></path></svg><svg class="sk-post__rating-icon" width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.87406 1.0162C9.30404 -0.338737 7.36262 -0.338728 6.79261 1.0162L5.33114 4.49014L1.53769 4.79081C0.0581456 4.90808 -0.541781 6.73355 0.585471 7.68821L3.47567 10.1359L2.59267 13.7957C2.24827 15.2231 3.81893 16.3513 5.08562 15.5864L8.33333 13.6252L11.581 15.5864C12.8477 16.3513 14.4184 15.2231 14.074 13.7957L13.191 10.1359L16.0812 7.68821C17.2085 6.73354 16.6085 4.90808 15.129 4.79081L11.3355 4.49014L9.87406 1.0162Z" fill="#FAC905"></path></svg>
+            </div>
+
+            <div class="sk-post__text js-post-text">
+                <div class="sk-post__text-content"><div>All tor of online from and bill payment here</div></div>
+            
+                
+                
+            </div>
+
+            
+
+            
+
+            
+
+            
+
+            </div>
+
+
+            <div class="sk-post__footer">
+                            <button class="sk-post__button js-post-button-view" aria-label="View original review on Google" data-sk-tooltip="View original review on Google" onclick="window.open('https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSURReDdpTHdBRRAB!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIDQx7iLwAE%7C%7C?hl=en')">
+                                <img style="width: 20px; height: 20px;" src="https://widgets.sociablekit.com/images/google_icon.png" alt="post-footer-google-icon">
+                                <p>View on Google</p>
+                            </button>
+                       
+                            
+
+                            <button class="sk-post__button js-post-button-share" aria-label="Share button" data-position="top" data-facebook-link="https://www.facebook.com/sharer.php?u=https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSURReDdpTHdBRRAB!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIDQx7iLwAE%7C%7C?hl=en" data-linkedin-link="https://www.linkedin.com/sharing/share-offsite/?url=https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSURReDdpTHdBRRAB!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIDQx7iLwAE%7C%7C?hl=en" data-twitter-link="https://twitter.com/intent/tweet?url=https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSURReDdpTHdBRRAB!2m1!1s0x0:0x26a9ce5754b4afc0!3m1!1s2@1:CIHM0ogKEICAgIDQx7iLwAE%7C%7C?hl=en">
+                                <svg class="sk-post__button-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                    <path d="M16.214 18.098c0.025-0.033 0.048-0.067 0.070-0.104 0.020-0.035 0.038-0.071 0.054-0.107 0.073-0.108 0.156-0.209 0.248-0.301 0.363-0.363 0.861-0.586 1.414-0.586s1.051 0.223 1.414 0.586 0.586 0.861 0.586 1.414-0.223 1.051-0.586 1.414-0.861 0.586-1.414 0.586-1.051-0.223-1.414-0.586-0.586-0.861-0.586-1.414c0-0.325 0.077-0.631 0.214-0.902zM16.301 6.056c-0.009-0.017-0.018-0.034-0.028-0.051s-0.020-0.034-0.031-0.050c-0.154-0.283-0.242-0.608-0.242-0.955 0-0.553 0.223-1.051 0.586-1.414s0.861-0.586 1.414-0.586 1.051 0.223 1.414 0.586 0.586 0.861 0.586 1.414-0.223 1.051-0.586 1.414-0.861 0.586-1.414 0.586-1.051-0.223-1.414-0.586c-0.108-0.108-0.204-0.228-0.285-0.358zM7.699 10.944c0.009 0.017 0.018 0.034 0.028 0.051s0.020 0.034 0.031 0.050c0.154 0.283 0.242 0.608 0.242 0.955s-0.088 0.672-0.243 0.956c-0.011 0.016-0.021 0.033-0.031 0.050s-0.019 0.033-0.027 0.050c-0.081 0.13-0.177 0.25-0.285 0.358-0.363 0.363-0.861 0.586-1.414 0.586s-1.051-0.223-1.414-0.586-0.586-0.861-0.586-1.414 0.223-1.051 0.586-1.414 0.861-0.586 1.414-0.586 1.051 0.223 1.414 0.586c0.108 0.108 0.204 0.228 0.285 0.358zM14.15 6.088l-5.308 3.097c-0.004-0.005-0.009-0.009-0.014-0.014-0.722-0.722-1.724-1.171-2.828-1.171s-2.106 0.449-2.828 1.172-1.172 1.724-1.172 2.828 0.449 2.106 1.172 2.828 1.724 1.172 2.828 1.172 2.106-0.449 2.828-1.172c0.005-0.005 0.009-0.009 0.014-0.014l5.309 3.094c-0.098 0.347-0.151 0.714-0.151 1.092 0 1.104 0.449 2.106 1.172 2.828s1.724 1.172 2.828 1.172 2.106-0.449 2.828-1.172 1.172-1.724 1.172-2.828-0.449-2.106-1.172-2.828-1.724-1.172-2.828-1.172-2.106 0.449-2.828 1.172c-0.003 0.003-0.007 0.007-0.010 0.010l-5.312-3.095c0.098-0.346 0.15-0.71 0.15-1.087s-0.052-0.742-0.15-1.088l5.308-3.098c0.004 0.005 0.009 0.009 0.014 0.014 0.722 0.723 1.724 1.172 2.828 1.172s2.106-0.449 2.828-1.172 1.172-1.724 1.172-2.828-0.449-2.106-1.172-2.828-1.724-1.172-2.828-1.172-2.106 0.449-2.828 1.172-1.172 1.724-1.172 2.828c0 0.377 0.052 0.742 0.15 1.088z"></path>
+                                </svg>
+                            </button>
+                            </div>
+            
+        </div>
+    </div></div>
+            </div>
+            <div class="sk-load-more-btn-container js-load-more-btn-container" style="visibility: visible;"></div>
+            
+        <div class="sk-popup-overlay js-popup-overlay"></div>
+        <button class="sk-popup-close js-popup-close">
+        <svg class="sk-popup-close__icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M5.293 6.707l5.293 5.293-5.293 5.293c-0.391 0.391-0.391 1.024 0 1.414s1.024 0.391 1.414 0l5.293-5.293 5.293 5.293c0.391 0.391 1.024 0.391 1.414 0s0.391-1.024 0-1.414l-5.293-5.293 5.293-5.293c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-5.293 5.293-5.293-5.293c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414z"></path>
+        </svg>
+        </button>
+        <div class="sk-popup js-popup">
+            <div class="sk-popup__header">
+                <p class="sk-popup__title js-popup-title">Popup Title</p>
+            </div>
+            <div class="sk-popup__body sk-scrollbar-custom">
+                <div class="sk-popup__content js-popup-content">
+                    <p>This is the content of the popup. You can put any HTML here.</p>
+                    <button id="popup-action-btn">Take Action</button>
+                </div> 
+            </div>
+        </div>
+    
+            <div class="sk_branding" style="margin-top:20px; padding:10px; display:block !important; text-align:center; text-decoration: none !important; color:#555; font-family:Inter; font-size:15px; visibility: visible;"></div>
+        </div>
+    <style>.sk-ww-google-reviews-owners-response-text strong{
+color:#000000 !important;
+}</style><div id="share-popup" class="sk-share-popup">
+    <div class="sk-share-popup__content">
+      <a href="#" class="sk-share-popup__link" data-platform="facebook" target="_blank">
+        <svg class="sk-share-popup__icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 24 28">
+        <path d="M19.5 2c2.484 0 4.5 2.016 4.5 4.5v15c0 2.484-2.016 4.5-4.5 4.5h-2.938v-9.297h3.109l0.469-3.625h-3.578v-2.312c0-1.047 0.281-1.75 1.797-1.75l1.906-0.016v-3.234c-0.328-0.047-1.469-0.141-2.781-0.141-2.766 0-4.672 1.687-4.672 4.781v2.672h-3.125v3.625h3.125v9.297h-8.313c-2.484 0-4.5-2.016-4.5-4.5v-15c0-2.484 2.016-4.5 4.5-4.5h15z"></path>
+        </svg>
+      </a>
+      <a href="#" class="sk-share-popup__link" data-platform="linkedin" target="_blank">
+        <svg class="sk-share-popup__icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 24 28">
+        <path d="M3.703 22.094h3.609v-10.844h-3.609v10.844zM7.547 7.906c-0.016-1.062-0.781-1.875-2.016-1.875s-2.047 0.812-2.047 1.875c0 1.031 0.781 1.875 2 1.875h0.016c1.266 0 2.047-0.844 2.047-1.875zM16.688 22.094h3.609v-6.219c0-3.328-1.781-4.875-4.156-4.875-1.937 0-2.797 1.078-3.266 1.828h0.031v-1.578h-3.609s0.047 1.016 0 10.844v0h3.609v-6.062c0-0.313 0.016-0.641 0.109-0.875 0.266-0.641 0.859-1.313 1.859-1.313 1.297 0 1.813 0.984 1.813 2.453v5.797zM24 6.5v15c0 2.484-2.016 4.5-4.5 4.5h-15c-2.484 0-4.5-2.016-4.5-4.5v-15c0-2.484 2.016-4.5 4.5-4.5h15c2.484 0 4.5 2.016 4.5 4.5z"></path>
+        </svg>
+      </a>
+      <a href="#" class="sk-share-popup__link" data-platform="x" target="_blank">
+        <svg style="fill: black !important;" class="sk-share-popup__icon" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30" viewBox="0 0 50 50">
+        <path d="M 11 4 C 7.134 4 4 7.134 4 11 L 4 39 C 4 42.866 7.134 46 11 46 L 39 46 C 42.866 46 46 42.866 46 39 L 46 11 C 46 7.134 42.866 4 39 4 L 11 4 z M 13.085938 13 L 21.023438 13 L 26.660156 21.009766 L 33.5 13 L 36 13 L 27.789062 22.613281 L 37.914062 37 L 29.978516 37 L 23.4375 27.707031 L 15.5 37 L 13 37 L 22.308594 26.103516 L 13.085938 13 z M 16.914062 15 L 31.021484 35 L 34.085938 35 L 19.978516 15 L 16.914062 15 z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+        <div class="sk-google-reviews js-sk-google-reviews" style="visibility: hidden;">
+            <div class="sk-posts-container js-posts-container">
+            </div>
+            <div class="sk-load-more-btn-container js-load-more-btn-container" style="visibility: visible;"></div>
+            
+        <div class="sk-popup-overlay js-popup-overlay"></div>
+        <button class="sk-popup-close js-popup-close">
+        <svg class="sk-popup-close__icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M5.293 6.707l5.293 5.293-5.293 5.293c-0.391 0.391-0.391 1.024 0 1.414s1.024 0.391 1.414 0l5.293-5.293 5.293 5.293c0.391 0.391 1.024 0.391 1.414 0s0.391-1.024 0-1.414l-5.293-5.293 5.293-5.293c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-5.293 5.293-5.293-5.293c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414z"></path>
+        </svg>
+        </button>
+        <div class="sk-popup js-popup">
+            <div class="sk-popup__header">
+                <p class="sk-popup__title js-popup-title">Popup Title</p>
+            </div>
+            <div class="sk-popup__body sk-scrollbar-custom">
+                <div class="sk-popup__content js-popup-content">
+                    <p>This is the content of the popup. You can put any HTML here.</p>
+                    <button id="popup-action-btn">Take Action</button>
+                </div> 
+            </div>
+        </div>
+    
+            
+        </div>
+    <style>.sk-ww-google-reviews-owners-response-text strong{
+color:#000000 !important;
+}</style><div id="share-popup" class="sk-share-popup">
+    <div class="sk-share-popup__content">
+      <a href="#" class="sk-share-popup__link" data-platform="facebook" target="_blank">
+        <svg class="sk-share-popup__icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 24 28">
+        <path d="M19.5 2c2.484 0 4.5 2.016 4.5 4.5v15c0 2.484-2.016 4.5-4.5 4.5h-2.938v-9.297h3.109l0.469-3.625h-3.578v-2.312c0-1.047 0.281-1.75 1.797-1.75l1.906-0.016v-3.234c-0.328-0.047-1.469-0.141-2.781-0.141-2.766 0-4.672 1.687-4.672 4.781v2.672h-3.125v3.625h3.125v9.297h-8.313c-2.484 0-4.5-2.016-4.5-4.5v-15c0-2.484 2.016-4.5 4.5-4.5h15z"></path>
+        </svg>
+      </a>
+      <a href="#" class="sk-share-popup__link" data-platform="linkedin" target="_blank">
+        <svg class="sk-share-popup__icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 24 28">
+        <path d="M3.703 22.094h3.609v-10.844h-3.609v10.844zM7.547 7.906c-0.016-1.062-0.781-1.875-2.016-1.875s-2.047 0.812-2.047 1.875c0 1.031 0.781 1.875 2 1.875h0.016c1.266 0 2.047-0.844 2.047-1.875zM16.688 22.094h3.609v-6.219c0-3.328-1.781-4.875-4.156-4.875-1.937 0-2.797 1.078-3.266 1.828h0.031v-1.578h-3.609s0.047 1.016 0 10.844v0h3.609v-6.062c0-0.313 0.016-0.641 0.109-0.875 0.266-0.641 0.859-1.313 1.859-1.313 1.297 0 1.813 0.984 1.813 2.453v5.797zM24 6.5v15c0 2.484-2.016 4.5-4.5 4.5h-15c-2.484 0-4.5-2.016-4.5-4.5v-15c0-2.484 2.016-4.5 4.5-4.5h15c2.484 0 4.5 2.016 4.5 4.5z"></path>
+        </svg>
+      </a>
+      <a href="#" class="sk-share-popup__link" data-platform="x" target="_blank">
+        <svg style="fill: black !important;" class="sk-share-popup__icon" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30" viewBox="0 0 50 50">
+        <path d="M 11 4 C 7.134 4 4 7.134 4 11 L 4 39 C 4 42.866 7.134 46 11 46 L 39 46 C 42.866 46 46 42.866 46 39 L 46 11 C 46 7.134 42.866 4 39 4 L 11 4 z M 13.085938 13 L 21.023438 13 L 26.660156 21.009766 L 33.5 13 L 36 13 L 27.789062 22.613281 L 37.914062 37 L 29.978516 37 L 23.4375 27.707031 L 15.5 37 L 13 37 L 22.308594 26.103516 L 13.085938 13 z M 16.914062 15 L 31.021484 35 L 34.085938 35 L 19.978516 15 L 16.914062 15 z"></path>
+        </svg>
+      </a>
+    </div>
+  </div></div>
+    <script src="https://widgets.sociablekit.com/google-reviews/widget.js" defer=""></script>
+    
+<script type="text/javascript">window.NREUM||(NREUM={});NREUM.info={"beacon":"bam.nr-data.net","licenseKey":"b6b5d2c823","applicationID":"1547352727","transactionName":"MlBaNhZWCxVTBkBeXQsabRANGAIJXQJYUh8XUE4LAUAWSVsDRlZfABpRDABSHUhCDUQ=","queueTime":0,"applicationTime":0,"atts":"HhdZQF5MGBs=","errorBeacon":"bam.nr-data.net","agent":""}</script>
+
+<script src="https://widgets.sociablekit.com/google-reviews/new/widget.js" type="text/javascript"></script>
+        <div class="sk-post-modal-overlay js-post-modal-overlay" data-modal-embed-id="25675891"></div>
+            <button class="sk-post-modal__btn-close js-post-modal-btn-close" data-modal-embed-id="25675891">
+                <svg class="sk-post-modal__btn-close-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M5.293 6.707l5.293 5.293-5.293 5.293c-0.391 0.391-0.391 1.024 0 1.414s1.024 0.391 1.414 0l5.293-5.293 5.293 5.293c0.391 0.391 1.024 0.391 1.414 0s0.391-1.024 0-1.414l-5.293-5.293 5.293-5.293c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-5.293 5.293-5.293-5.293c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414z"></path>
+                </svg>
+            </button>
+
+            <div class="sk-post-modal js-post-modal " data-modal-embed-id="25675891" style="--font-family: Inter; --details-font-size: 16px; --title-font-size: 24px; --title-all-caps: none; --details-all-caps: none; --widget-bg-color: #ffffff; --details-bg-color: #ffffff; --details-font-color: #455368; --details-link-color: #2577f4; --reviewer-name-color: #2f3846; --details-link-hover-color: #0b5eda; --show-widget-border-radius: 0; --widget-padding: 0px; --item-content-padding: 30px; --item-border-radius: 12px; --post-height: 300px; --pop-up-bg-color: #ffffff; --pop-up-font-color: #1d293d; --pop-up-link-color: #2b7fff; --pop-up-button-bg-color: #fcfcfc; --pop-up-button-bg-hover-color: #373a41; --pop-up-button-text-color: #404040; --pop-up-button-text-hover-color: #3d3d3d; --button-bg-color: #000000; --button-text-color: #ffffff; --button-hover-text-color: #ffffff; --button-hover-bg-color: #373a41; --button-padding-top-bottom: undefinedpx; --button-padding-left-right: undefinedpx; --tab-padding-top-bottom: undefinedpx; --tab-padding-left-right: undefinedpx; --arrow-color: #ffffff; --arrow-background-color: #000000; --arrow-hover-color: #ffffff; --column-count: 3; --star-color: #fbbf2a; --review-rating-star-color: #fbbf2a; --badge-font-color: #1d293d; --badge-bg-color: #ffffff; --write-a-review-button-text-color: #ffffff; --write-a-review-button-background-color: #000000; --show-badge-logo: none;">
+                <div class="sk-post-modal__header">
+                    <div class="sk-post-modal__user-image-container js-post-modal-user-image-container">
+                        <img src="" alt="" class="sk-post-modal__user-image js-post-modal-user-image" width="60" height="60">
+                    </div>
+                <div class="sk-post-modal__head-details">
+                    <div class="sk-post-modal__user-name js-post-modal-user-name"></div>
+                    <div class="sk-post-modal__rating js-post-modal-rating"></div>
+                </div>
+
+                <a href="" target="_blank" class="sk-post-modal__social-icon-container js-post-modal-social-icon-container" data-sk-tooltip="Read review" data-position="top">
+                    <img src="https://api.sociablekit.com/images/solution_types_logos/st-logo-22.png" alt="" class="sk-post-modal__social-icon js-post-modal-social-icon">
+                </a>
+            </div>
+
+            <div class="sk-post-modal__body js-post-modal-body sk-scrollbar-custom">
+                <div class="sk-post-modal__text-container">
+                <p class="sk-post-modal__text js-post-modal-text sk-scrollbar-custom"></p>
+                <div class="sk-post-modal__response js-post-modal-response sk-scrollbar-custom"><p class="sk-post-modal__response-title"></p><p class="sk-post-modal__response-text"></p></div>
+                </div>
+                <div class="sk-post-modal__media js-post-modal-media"></div>
+            </div>
+
+            <div class="sk-post-modal__footer">
+            <p class="sk-post-modal__date js-post-modal-date">2 July 2023</p>
+                <button class="sk-post-modal__btn-share js-post-modal-btn-share" data-sk-tooltip="Share" data-position="top">
+                    <svg class="sk-post-modal__btn-share-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M16.214 18.098c0.025-0.033 0.048-0.067 0.070-0.104 0.020-0.035 0.038-0.071 0.054-0.107 0.073-0.108 0.156-0.209 0.248-0.301 0.363-0.363 0.861-0.586 1.414-0.586s1.051 0.223 1.414 0.586 0.586 0.861 0.586 1.414-0.223 1.051-0.586 1.414-0.861 0.586-1.414 0.586-1.051-0.223-1.414-0.586-0.586-0.861-0.586-1.414c0-0.325 0.077-0.631 0.214-0.902zM16.301 6.056c-0.009-0.017-0.018-0.034-0.028-0.051s-0.020-0.034-0.031-0.050c-0.154-0.283-0.242-0.608-0.242-0.955 0-0.553 0.223-1.051 0.586-1.414s0.861-0.586 1.414-0.586 1.051 0.223 1.414 0.586 0.586 0.861 0.586 1.414-0.223 1.051-0.586 1.414-0.861 0.586-1.414 0.586-1.051-0.223-1.414-0.586c-0.108-0.108-0.204-0.228-0.285-0.358zM7.699 10.944c0.009 0.017 0.018 0.034 0.028 0.051s0.020 0.034 0.031 0.050c0.154 0.283 0.242 0.608 0.242 0.955s-0.088 0.672-0.243 0.956c-0.011 0.016-0.021 0.033-0.031 0.050s-0.019 0.033-0.027 0.050c-0.081 0.13-0.177 0.25-0.285 0.358-0.363 0.363-0.861 0.586-1.414 0.586s-1.051-0.223-1.414-0.586-0.586-0.861-0.586-1.414 0.223-1.051 0.586-1.414 0.861-0.586 1.414-0.586 1.051 0.223 1.414 0.586c0.108 0.108 0.204 0.228 0.285 0.358zM14.15 6.088l-5.308 3.097c-0.004-0.005-0.009-0.009-0.014-0.014-0.722-0.722-1.724-1.171-2.828-1.171s-2.106 0.449-2.828 1.172-1.172 1.724-1.172 2.828 0.449 2.106 1.172 2.828 1.724 1.172 2.828 1.172 2.106-0.449 2.828-1.172c0.005-0.005 0.009-0.009 0.014-0.014l5.309 3.094c-0.098 0.347-0.151 0.714-0.151 1.092 0 1.104 0.449 2.106 1.172 2.828s1.724 1.172 2.828 1.172 2.106-0.449 2.828-1.172 1.172-1.724 1.172-2.828-0.449-2.106-1.172-2.828-1.724-1.172-2.828-1.172-2.106 0.449-2.828 1.172c-0.003 0.003-0.007 0.007-0.010 0.010l-5.312-3.095c0.098-0.346 0.15-0.71 0.15-1.087s-0.052-0.742-0.15-1.088l5.308-3.098c0.004 0.005 0.009 0.009 0.014 0.014 0.722 0.723 1.724 1.172 2.828 1.172s2.106-0.449 2.828-1.172 1.172-1.724 1.172-2.828-0.449-2.106-1.172-2.828-1.724-1.172-2.828-1.172-2.106 0.449-2.828 1.172-1.172 1.724-1.172 2.828c0 0.377 0.052 0.742 0.15 1.088z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sk-post-modal-xsarrows">
+                <button class="sk-post-modal-xsarrows__btn post-modal-xsarrows__btn--left js-post-modal-btn-xsleft" aria-label="Previous slide">
+                    <svg class="sk-post-modal__btn-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M15.707 17.293l-5.293-5.293 5.293-5.293c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-6 6c-0.391 0.391-0.391 1.024 0 1.414l6 6c0.391 0.391 1.024 0.391 1.414 0s0.391-1.024 0-1.414z"></path>
+                    </svg>
+                </button>
+
+                <button class="sk-post-modal-xsarrows__btn sk-post-modal-xsarrows__btn--right js-post-modal-btn-xsright" aria-label="Next slide">
+                    <svg class="sk-post-modal__btn-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M9.707 18.707l6-6c0.391-0.391 0.391-1.024 0-1.414l-6-6c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-0.391 0.391-0.391 1.024 0 1.414s1.024 0.391 1.414 0z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <button class="sk-post-modal__btn sk-post-modal__btn--direction sk-post-modal__btn--left js-post-modal-btn-left" aria-label="Previous slide">
+                <svg class="sk-post-modal__btn-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M15.707 17.293l-5.293-5.293 5.293-5.293c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-6 6c-0.391 0.391-0.391 1.024 0 1.414l6 6c0.391 0.391 1.024 0.391 1.414 0s0.391-1.024 0-1.414z"></path>
+                </svg>
+            </button>
+
+            <button class="sk-post-modal__btn sk-post-modal__btn--direction sk-post-modal__btn--right js-post-modal-btn-right" aria-label="Next slide">
+                <svg class="sk-post-modal__btn-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M9.707 18.707l6-6c0.391-0.391 0.391-1.024 0-1.414l-6-6c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-0.391 0.391-0.391 1.024 0 1.414s1.024 0.391 1.414 0z"></path>
+                </svg>
+            </button>
+        </div>
+    
+        <div class="sk-post-modal-overlay js-post-modal-overlay" data-modal-embed-id="25675891"></div>
+            <button class="sk-post-modal__btn-close js-post-modal-btn-close" data-modal-embed-id="25675891">
+                <svg class="sk-post-modal__btn-close-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M5.293 6.707l5.293 5.293-5.293 5.293c-0.391 0.391-0.391 1.024 0 1.414s1.024 0.391 1.414 0l5.293-5.293 5.293 5.293c0.391 0.391 1.024 0.391 1.414 0s0.391-1.024 0-1.414l-5.293-5.293 5.293-5.293c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-5.293 5.293-5.293-5.293c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414z"></path>
+                </svg>
+            </button>
+
+            <div class="sk-post-modal js-post-modal " data-modal-embed-id="25675891">
+                <div class="sk-post-modal__header">
+                    <div class="sk-post-modal__user-image-container js-post-modal-user-image-container">
+                        <img src="" alt="" class="sk-post-modal__user-image js-post-modal-user-image" width="60" height="60">
+                    </div>
+                <div class="sk-post-modal__head-details">
+                    <div class="sk-post-modal__user-name js-post-modal-user-name"></div>
+                    <div class="sk-post-modal__rating js-post-modal-rating"></div>
+                </div>
+
+                <a href="" target="_blank" class="sk-post-modal__social-icon-container js-post-modal-social-icon-container" data-sk-tooltip="Read review" data-position="top">
+                    <img src="https://api.sociablekit.com/images/solution_types_logos/st-logo-22.png" alt="" class="sk-post-modal__social-icon js-post-modal-social-icon">
+                </a>
+            </div>
+
+            <div class="sk-post-modal__body js-post-modal-body sk-scrollbar-custom">
+                <div class="sk-post-modal__text-container">
+                <p class="sk-post-modal__text js-post-modal-text sk-scrollbar-custom"></p>
+                <div class="sk-post-modal__response js-post-modal-response sk-scrollbar-custom"><p class="sk-post-modal__response-title"></p><p class="sk-post-modal__response-text"></p></div>
+                </div>
+                <div class="sk-post-modal__media js-post-modal-media"></div>
+            </div>
+
+            <div class="sk-post-modal__footer">
+            <p class="sk-post-modal__date js-post-modal-date">2 July 2023</p>
+                <button class="sk-post-modal__btn-share js-post-modal-btn-share" data-sk-tooltip="Share" data-position="top">
+                    <svg class="sk-post-modal__btn-share-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M16.214 18.098c0.025-0.033 0.048-0.067 0.070-0.104 0.020-0.035 0.038-0.071 0.054-0.107 0.073-0.108 0.156-0.209 0.248-0.301 0.363-0.363 0.861-0.586 1.414-0.586s1.051 0.223 1.414 0.586 0.586 0.861 0.586 1.414-0.223 1.051-0.586 1.414-0.861 0.586-1.414 0.586-1.051-0.223-1.414-0.586-0.586-0.861-0.586-1.414c0-0.325 0.077-0.631 0.214-0.902zM16.301 6.056c-0.009-0.017-0.018-0.034-0.028-0.051s-0.020-0.034-0.031-0.050c-0.154-0.283-0.242-0.608-0.242-0.955 0-0.553 0.223-1.051 0.586-1.414s0.861-0.586 1.414-0.586 1.051 0.223 1.414 0.586 0.586 0.861 0.586 1.414-0.223 1.051-0.586 1.414-0.861 0.586-1.414 0.586-1.051-0.223-1.414-0.586c-0.108-0.108-0.204-0.228-0.285-0.358zM7.699 10.944c0.009 0.017 0.018 0.034 0.028 0.051s0.020 0.034 0.031 0.050c0.154 0.283 0.242 0.608 0.242 0.955s-0.088 0.672-0.243 0.956c-0.011 0.016-0.021 0.033-0.031 0.050s-0.019 0.033-0.027 0.050c-0.081 0.13-0.177 0.25-0.285 0.358-0.363 0.363-0.861 0.586-1.414 0.586s-1.051-0.223-1.414-0.586-0.586-0.861-0.586-1.414 0.223-1.051 0.586-1.414 0.861-0.586 1.414-0.586 1.051 0.223 1.414 0.586c0.108 0.108 0.204 0.228 0.285 0.358zM14.15 6.088l-5.308 3.097c-0.004-0.005-0.009-0.009-0.014-0.014-0.722-0.722-1.724-1.171-2.828-1.171s-2.106 0.449-2.828 1.172-1.172 1.724-1.172 2.828 0.449 2.106 1.172 2.828 1.724 1.172 2.828 1.172 2.106-0.449 2.828-1.172c0.005-0.005 0.009-0.009 0.014-0.014l5.309 3.094c-0.098 0.347-0.151 0.714-0.151 1.092 0 1.104 0.449 2.106 1.172 2.828s1.724 1.172 2.828 1.172 2.106-0.449 2.828-1.172 1.172-1.724 1.172-2.828-0.449-2.106-1.172-2.828-1.724-1.172-2.828-1.172-2.106 0.449-2.828 1.172c-0.003 0.003-0.007 0.007-0.010 0.010l-5.312-3.095c0.098-0.346 0.15-0.71 0.15-1.087s-0.052-0.742-0.15-1.088l5.308-3.098c0.004 0.005 0.009 0.009 0.014 0.014 0.722 0.723 1.724 1.172 2.828 1.172s2.106-0.449 2.828-1.172 1.172-1.724 1.172-2.828-0.449-2.106-1.172-2.828-1.724-1.172-2.828-1.172-2.106 0.449-2.828 1.172-1.172 1.724-1.172 2.828c0 0.377 0.052 0.742 0.15 1.088z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sk-post-modal-xsarrows">
+                <button class="sk-post-modal-xsarrows__btn post-modal-xsarrows__btn--left js-post-modal-btn-xsleft" aria-label="Previous slide">
+                    <svg class="sk-post-modal__btn-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M15.707 17.293l-5.293-5.293 5.293-5.293c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-6 6c-0.391 0.391-0.391 1.024 0 1.414l6 6c0.391 0.391 1.024 0.391 1.414 0s0.391-1.024 0-1.414z"></path>
+                    </svg>
+                </button>
+
+                <button class="sk-post-modal-xsarrows__btn sk-post-modal-xsarrows__btn--right js-post-modal-btn-xsright" aria-label="Next slide">
+                    <svg class="sk-post-modal__btn-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M9.707 18.707l6-6c0.391-0.391 0.391-1.024 0-1.414l-6-6c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-0.391 0.391-0.391 1.024 0 1.414s1.024 0.391 1.414 0z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <button class="sk-post-modal__btn sk-post-modal__btn--direction sk-post-modal__btn--left js-post-modal-btn-left" aria-label="Previous slide">
+                <svg class="sk-post-modal__btn-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M15.707 17.293l-5.293-5.293 5.293-5.293c0.391-0.391 0.391-1.024 0-1.414s-1.024-0.391-1.414 0l-6 6c-0.391 0.391-0.391 1.024 0 1.414l6 6c0.391 0.391 1.024 0.391 1.414 0s0.391-1.024 0-1.414z"></path>
+                </svg>
+            </button>
+
+            <button class="sk-post-modal__btn sk-post-modal__btn--direction sk-post-modal__btn--right js-post-modal-btn-right" aria-label="Next slide">
+                <svg class="sk-post-modal__btn-icon" version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M9.707 18.707l6-6c0.391-0.391 0.391-1.024 0-1.414l-6-6c-0.391-0.391-1.024-0.391-1.414 0s-0.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-0.391 0.391-0.391 1.024 0 1.414s1.024 0.391 1.414 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </body></html>
